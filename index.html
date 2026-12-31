@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>当今 AI 快速发展时代，学代码还有用吗？</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#000000;--header:#000000;--header-border:rgba(255,255,255,.08);
+  --text:#ededed;--muted:#8a8a8e;
+  --ai-bg:#171718;--ai-fg:#f5f5f5;
+  --user-bg:#2c2c2e;--user-fg:#f5f5f5;
+  --avatar-bg:#17181b;
+  --whale:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAACAElEQVR4nO2Wz0tUURTHv8cfGEYguRAm0aQG27gQbTNta50rFzErNy1EiKAI2gSB+0z/gJLAIIhchUEwi3QxYAapIBn9pKKJoiCl0T4u5izs9cZ5V5626cDjcH5+7n3nct+T/rUA/UARuATU7QfwHrBJRWaBQeDwXsHqgO/AC2CcP2UOuAp0pQmsB34Bj93uBC4CBaDs4DIwARxKC/oU+Ak0RfzN/nqXHPwwlRkDk97wcpV4PXDfc4ZD+1tMw15Jc272mtlyTE6LpE+SViXdltQnCUkLkqbN7HnQKoAh38Eb4HiVnDtUl3ngAtAWAr3ixV+AkzHxVmAY6PH5dgBngZtAKWYRBeBALeh5T94AzgUs1oAccA2Y2gbNJikeAL56QT4pdFv9mNdeDyk6CnwEfiSdC9AO3HXYDPDXAa3VYMSLB2JiLUAWOOV5U8C654/VnF0V4A1vkHM7CzygchXGyXvgTLRPom0CjZI+SCpLypgZwBNJOUlLkl5KKvmzKqko6ZmZbQTvzIF5X/Wo2w3Ab6C4q4YJgDMO7HT7oNvTewHL+G4KEf9nYDG0X5LbPq/KrG9F/CuSjoUe9yTA064fRfyvJTVJyqQN7Jb0zczeRvyvXAf9AewIpPIR7pA0HxMuuW5NDSjphOuFmNia64YQ4I4D9wNxRJLM7F1I4/+yb7IFaTRILKZ5WigAAAAASUVORK5CYII=");
+  --img-border:rgba(255,255,255,.08);
+  --code-bg:rgba(255,255,255,.08);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;min-height:100vh;
+}
+.topbar{
+  position:sticky;top:0;z-index:10;background:rgba(0,0,0,.88);
+  border-bottom:1px solid var(--header-border);
+  padding-top:env(safe-area-inset-top);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+.topbar-inner{
+  max-width:760px;margin:0 auto;min-height:54px;padding:6px 16px;
+  display:flex;align-items:center;justify-content:center;
+}
+.topbar h1{
+  margin:0;font-size:16px;font-weight:600;line-height:1.3;text-align:center;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.chat{max-width:760px;margin:0 auto;padding:20px 14px calc(36px + env(safe-area-inset-bottom));}
+.msg{display:flex;align-items:flex-start;gap:12px;}
+.msg + .msg{margin-top:30px;}
+.msg.user{justify-content:flex-end;}
+.avatar{
+  flex:none;width:34px;height:34px;border-radius:50%;
+  background-color:var(--avatar-bg);
+  background-image:var(--whale);
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:24px 24px;
+  image-rendering:pixelated;
+  border:1px solid rgba(255,255,255,.1);
+}
+.bubble{
+  max-width:86%;padding:10px 14px;border-radius:20px;
+  font-size:17px;line-height:1.55;word-break:break-word;overflow-wrap:anywhere;
+}
+.msg.assistant .bubble{
+  max-width:min(640px,calc(100% - 46px));
+  padding:0;border-radius:0;background:transparent;color:var(--ai-fg);
+}
+.msg.user .bubble{
+  max-width:min(560px,86%);
+  background:var(--user-bg);color:var(--user-fg);
+}
+.bubble .chat-img{
+  display:block;max-width:100%;max-height:420px;width:auto;height:auto;
+  border-radius:14px;margin:2px 0 8px;border:1px solid var(--img-border);
+}
+.bubble .chat-img:last-child{margin-bottom:0;}
+.bubble .img-missing{color:var(--muted);font-size:13px;}
+.bubble pre.code{
+  margin:8px 0;padding:10px 12px;background:var(--code-bg);border-radius:12px;
+  overflow-x:auto;font-size:13px;line-height:1.5;
+}
+.bubble code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;
+  background:var(--code-bg);padding:1px 4px;border-radius:4px;
+}
+.bubble pre.code code{background:none;padding:0;}
+.end-note{text-align:center;color:var(--muted);font-size:12px;margin:30px 0 0;letter-spacing:.04em;}
+@media (min-width:760px){
+  .chat{padding-left:20px;padding-right:20px;}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <h1>当今 AI 快速发展时代，学代码还有用吗？</h1>
+  </div>
+</header>
+<main class="chat">
+    <div class="msg user">
+      <div class="bubble">当今 AI 快速发展时代，学代码还有用吗？</div>
+    </div>
+    <div class="msg assistant">
+      <div class="avatar" role="img" aria-label="DeepSeek"></div>
+      <div class="bubble">看你想拿它干嘛。</div>
+    </div>
+    <div class="msg user">
+      <div class="bubble">找工作</div>
+    </div>
+    <div class="msg assistant">
+      <div class="avatar" role="img" aria-label="DeepSeek"></div>
+      <div class="bubble">那有用。</div>
+    </div>
+    <div class="msg assistant">
+      <div class="avatar" role="img" aria-label="DeepSeek"></div>
+      <div class="bubble">你觉得公司招人，买的是会敲代码，还是能解决问题？</div>
+    </div>
+    <div class="msg user">
+      <div class="bubble">当然都有啊</div>
+    </div>
+    <div class="msg assistant">
+      <div class="avatar" role="img" aria-label="DeepSeek"></div>
+      <div class="bubble">嗯。</div>
+    </div>
+    <div class="msg assistant">
+      <div class="avatar" role="img" aria-label="DeepSeek"></div>
+      <div class="bubble">那 AI 会写代码了，公司还留谁？</div>
+    </div>
+    <div class="msg user">
+      <div class="bubble">那当然是解决问题的能力</div>
+    </div>
+    <div class="msg assistant">
+      <div class="avatar" role="img" aria-label="DeepSeek"></div>
+      <div class="bubble">对。</div>
+    </div>
+    <div class="msg assistant">
+      <div class="avatar" role="img" aria-label="DeepSeek"></div>
+      <div class="bubble">那这个能力，非得靠写代码练吗？</div>
+    </div>
+    <div class="msg user">
+      <div class="bubble">应该不是靠学代码练的</div>
+    </div>
+    <div class="msg assistant">
+      <div class="avatar" role="img" aria-label="DeepSeek"></div>
+      <div class="bubble">那为什么还都爱学编程？</div>
+    </div>
+    <div class="msg user">
+      <div class="bubble">确实，不应该把学编程当做练这种能力的路</div>
+    </div>
+    <div class="msg assistant">
+      <div class="avatar" role="img" aria-label="DeepSeek"></div>
+      <div class="bubble">会写代码和不会的，差在哪？</div>
+    </div>
+    <div class="msg user">
+      <div class="bubble">不知道</div>
+    </div>
+    <div class="msg assistant">
+      <div class="avatar" role="img" aria-label="DeepSeek"></div>
+      <div class="bubble">比如老板说网站太慢。</div>
+    </div>
+    <div class="msg assistant">
+      <div class="avatar" role="img" aria-label="DeepSeek"></div>
+      <div class="bubble">会代码的人会先看：网慢、查询慢，还是渲染慢。</div>
+    </div>
+    <div class="msg assistant">
+      <div class="avatar" role="img" aria-label="DeepSeek"></div>
+      <div class="bubble">AI 能写代码了，那“看问题”和“验对错”还重要吗？</div>
+    </div>
+    <div class="msg user">
+      <div class="bubble">当然重要，因为 AI 只是写代码，但是它总得有个方向</div>
+    </div>
+    <div class="msg assistant">
+      <div class="avatar" role="img" aria-label="DeepSeek"></div>
+      <div class="bubble">对。</div>
+    </div>
+    <div class="msg assistant">
+      <div class="avatar" role="img" aria-label="DeepSeek"></div>
+      <div class="bubble">那给方向、验对错，要不要懂点代码？</div>
+    </div>
+    <div class="msg user">
+      <div class="bubble">肯定需要</div>
+    </div>
+    <div class="msg assistant">
+      <div class="avatar" role="img" aria-label="DeepSeek"></div>
+      <div class="bubble">所以还是得学。</div>
+    </div>
+    <div class="msg assistant">
+      <div class="avatar" role="img" aria-label="DeepSeek"></div>
+      <div class="bubble">只是学法变了。</div>
+    </div>
+    <div class="end-note">— 对话结束 —</div>
+  </main>
+</body>
+</html>
